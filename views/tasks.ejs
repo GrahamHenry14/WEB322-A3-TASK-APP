@@ -1,0 +1,29 @@
+<%- include("partials/header") %>
+
+<h2>Your Tasks</h2>
+<p><a href="/tasks/add">Add New Task</a></p>
+
+<% if (tasks.length === 0) { %>
+  <p>No tasks yet.</p>
+<% } %>
+
+<% tasks.forEach(task => { %>
+  <div class="task-card">
+    <h3><%= task.title %></h3>
+    <p><%= task.description || "No description" %></p>
+    <p>Due: <%= task.dueDate || "No due date" %></p>
+    <p>Status: <strong><%= task.status %></strong></p>
+
+    <form method="POST" action="/tasks/status/<%= task.id %>" class="inline-form">
+      <button type="submit"><%= task.status === "completed" ? "Mark Incomplete" : "Mark Complete" %></button>
+    </form>
+
+    <a href="/tasks/edit/<%= task.id %>">Edit</a>
+
+    <form method="POST" action="/tasks/delete/<%= task.id %>" class="inline-form">
+      <button type="submit">Delete</button>
+    </form>
+  </div>
+<% }) %>
+
+<%- include("partials/footer") %>

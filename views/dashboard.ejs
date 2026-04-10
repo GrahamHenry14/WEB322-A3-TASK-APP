@@ -1,0 +1,23 @@
+<%- include("partials/header") %>
+
+<h2>Dashboard</h2>
+<p>Welcome, <strong><%= user.username %></strong></p>
+
+<div class="stats">
+  <div class="card">
+    <h3>Total Tasks</h3>
+    <p><%= totalTasks %></p>
+  </div>
+  <div class="card">
+    <h3>Completed</h3>
+    <p><%= completedTasks %></p>
+  </div>
+  <div class="card">
+    <h3>Pending</h3>
+    <p><%= pendingTasks %></p>
+  </div>
+</div>
+
+<p><a href="/tasks">View All Tasks</a></p>
+
+<%- include("partials/footer") %>

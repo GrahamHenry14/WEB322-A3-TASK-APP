@@ -1,0 +1,20 @@
+<%- include("partials/header") %>
+
+<h2>Edit Task</h2>
+
+<% if (error) { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
+<form method="POST" action="/tasks/edit/<%= task.id %>">
+  <input type="text" name="title" value="<%= task.title %>" required>
+  <textarea name="description"><%= task.description %></textarea>
+  <input type="date" name="dueDate" value="<%= task.dueDate %>">
+  <select name="status">
+    <option value="pending" <%= task.status === "pending" ? "selected" : "" %>>Pending</option>
+    <option value="completed" <%= task.status === "completed" ? "selected" : "" %>>Completed</option>
+  </select>
+  <button type="submit">Update Task</button>
+</form>
+
+<%- include("partials/footer") %>
